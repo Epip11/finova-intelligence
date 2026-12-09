@@ -1,0 +1,403 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        /* 1. Canvas Background */
+        .stApp {
+            background:
+                radial-gradient(circle at 6% 10%, rgba(16, 185, 129, 0.13), transparent 34%),
+                radial-gradient(circle at 94% 12%, rgba(13, 148, 136, 0.11), transparent 36%),
+                radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.08), transparent 45%),
+                linear-gradient(180deg, #F4F8F7 0%, #EBF2F0 100%);
+            color: #0F172A;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .block-container {
+            padding-top: 1.35rem;
+            padding-bottom: 2rem;
+        }
+
+        /* 2. Keyframe Animations */
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+            }
+            70% {
+                box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        @keyframes badgeSweep {
+            0% { background-position: -150% 0; }
+            100% { background-position: 250% 0; }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* 3. Sidebar & High-Contrast Form Controls */
+        section[data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+            border-right: 1px solid #DCE5E2;
+        }
+
+        section[data-testid="stSidebar"] label,
+        section[data-testid="stSidebar"] .stMarkdown p,
+        section[data-testid="stSidebar"] .stMarkdown h3,
+        section[data-testid="stSidebar"] .stCaption {
+            color: #0F172A !important;
+        }
+
+        /* Fix Selectbox Selected Text & Dropdown Contrast */
+        div[data-testid="stSelectbox"] > label,
+        div[data-testid="stMultiSelect"] > label,
+        div[data-testid="stTextInput"] > label,
+        div[data-testid="stFileUploader"] > label {
+            color: #1E293B !important;
+            font-weight: 600 !important;
+            font-size: 0.84rem !important;
+        }
+
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+        div[data-testid="stMultiSelect"] div[data-baseweb="select"] > div {
+            background-color: #FFFFFF !important;
+            border: 1.5px solid #CBD5E1 !important;
+            border-radius: 12px !important;
+            min-height: 41px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+        div[data-testid="stMultiSelect"] div[data-baseweb="select"] > div:hover {
+            border-color: #0D9488 !important;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+        }
+
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] div,
+        div[data-testid="stMultiSelect"] div[data-baseweb="select"] span,
+        div[data-testid="stMultiSelect"] div[data-baseweb="select"] div {
+            color: #0F172A !important;
+            -webkit-text-fill-color: #0F172A !important;
+            font-weight: 600 !important;
+            opacity: 1 !important;
+        }
+
+        div[data-testid="stSelectbox"] svg,
+        div[data-testid="stMultiSelect"] svg {
+            fill: #134E4A !important;
+            color: #134E4A !important;
+        }
+
+        /* Dropdown Menu Popover */
+        div[data-baseweb="popover"],
+        div[data-baseweb="popover"] ul,
+        div[data-baseweb="popover"] li {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            -webkit-text-fill-color: #0F172A !important;
+        }
+
+        div[data-baseweb="popover"] li:hover,
+        div[data-baseweb="popover"] li[aria-selected="true"] {
+            background-color: #ECFDF5 !important;
+            color: #065F46 !important;
+            -webkit-text-fill-color: #065F46 !important;
+        }
+
+        div[data-testid="stMultiSelect"] span[data-baseweb="tag"] {
+            background-color: #D1FAE5 !important;
+            color: #065F46 !important;
+            -webkit-text-fill-color: #065F46 !important;
+            border: 1px solid #6EE7B7 !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important;
+        }
+
+        /* Text Input */
+        div[data-testid="stTextInput"] input {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            -webkit-text-fill-color: #0F172A !important;
+            border: 1.5px solid #CBD5E1 !important;
+            border-radius: 12px !important;
+            padding: 0.5rem 0.75rem !important;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        div[data-testid="stTextInput"] input:focus {
+            border-color: #0D9488 !important;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14) !important;
+        }
+
+        /* 4. Top Header Bar */
+        .ui-header-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+            border-top: 3px solid #134E4A;
+            border-radius: 20px;
+            padding: 1.15rem 1.5rem;
+            margin-bottom: 1.1rem;
+            box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.07);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .ui-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .ui-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #134E4A 0%, #0D9488 100%);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 14px rgba(19, 78, 74, 0.24);
+        }
+
+        .ui-title {
+            margin: 0;
+            font-size: 1.42rem;
+            font-weight: 800;
+            color: #0F172A;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .ui-date-sub {
+            margin: 0.2rem 0 0 0;
+            font-size: 0.83rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .ui-pill-live {
+            background: #ECFDF5;
+            color: #047857;
+            border: 1px solid #A7F3D0;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.38rem 0.85rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10B981;
+            animation: pulseRing 2s infinite;
+        }
+
+        .ui-pill-dark {
+            background: linear-gradient(110deg, #134E4A 0%, #0F766E 45%, #134E4A 90%);
+            background-size: 220% 100%;
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.42rem 0.95rem;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 4px 12px rgba(19, 78, 74, 0.2);
+            animation: badgeSweep 5s linear infinite;
+        }
+
+        /* 5. Modular Cards & Deep Forest Card */
+        .mod-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 18px;
+            padding: 1.15rem 1.25rem;
+            box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.05);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease;
+            animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            height: 100%;
+        }
+
+        .mod-card:hover {
+            transform: translateY(-4px);
+            border-color: #10B981;
+            box-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.16);
+        }
+
+        .forest-hero-card {
+            background: linear-gradient(145deg, #134E4A 0%, #0F3D3E 60%, #115E59 100%);
+            color: #FFFFFF;
+            border-radius: 18px;
+            padding: 1.25rem 1.35rem;
+            box-shadow: 0 10px 24px -8px rgba(19, 78, 74, 0.32);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+            animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            height: 100%;
+        }
+
+        .forest-hero-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 30px -10px rgba(19, 78, 74, 0.42);
+        }
+
+        .mod-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+        }
+
+        .mod-num {
+            font-size: 1.58rem;
+            font-weight: 800;
+            color: #0F172A;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        .badge-mint {
+            background: #ECFDF5;
+            color: #047857;
+            border: 1px solid #A7F3D0;
+            font-size: 0.73rem;
+            font-weight: 700;
+            padding: 0.2rem 0.62rem;
+            border-radius: 999px;
+            display: inline-block;
+        }
+
+        .badge-amber {
+            background: #FEF3C7;
+            color: #B45309;
+            border: 1px solid #FDE68A;
+            font-size: 0.73rem;
+            font-weight: 700;
+            padding: 0.2rem 0.62rem;
+            border-radius: 999px;
+            display: inline-block;
+        }
+
+        .badge-rose {
+            background: #FFE4E6;
+            color: #BE123C;
+            border: 1px solid #FECDD3;
+            font-size: 0.73rem;
+            font-weight: 700;
+            padding: 0.2rem 0.62rem;
+            border-radius: 999px;
+            display: inline-block;
+        }
+
+        /* 6. Center File Uploader Dropzone */
+        div[data-testid="stFileUploader"] section {
+            background: #FFFFFF !important;
+            border: 2px dashed #10B981 !important;
+            border-radius: 16px !important;
+            padding: 0.9rem 1.15rem !important;
+            transition: all 0.22s ease;
+        }
+
+        div[data-testid="stFileUploader"] section:hover {
+            border-color: #134E4A !important;
+            background: #F0FDF4 !important;
+        }
+
+        div[data-testid="stFileUploader"] section span,
+        div[data-testid="stFileUploader"] section small {
+            color: #334155 !important;
+        }
+
+        div[data-testid="stFileUploader"] button,
+        .stButton > button,
+        .stDownloadButton > button {
+            background-color: #134E4A !important;
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            border: none !important;
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            padding: 0.45rem 1.05rem !important;
+            transition: all 0.2s ease !important;
+        }
+
+        div[data-testid="stFileUploader"] button:hover,
+        .stButton > button:hover,
+        .stDownloadButton > button:hover {
+            background-color: #0F766E !important;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(19, 78, 74, 0.22);
+        }
+
+        /* 7. Tabs Navigation */
+        .stTabs [data-baseweb="tab-list"] {
+            gap: 0.45rem;
+            background: #FFFFFF;
+            padding: 0.38rem;
+            border-radius: 14px;
+            border: 1px solid #E2E8F0;
+            margin-top: 0.45rem;
+            margin-bottom: 0.85rem;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .stTabs [data-baseweb="tab"] {
+            border-radius: 10px;
+            padding: 0.46rem 1.05rem;
+            color: #334155;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .stTabs [data-baseweb="tab"]:hover {
+            background: #F0FDF4;
+            color: #134E4A;
+        }
+
+        .stTabs [aria-selected="true"] {
+            background: #134E4A !important;
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+        }
+
+        /* 8. Footer */
+        .ui-footer {
+            margin-top: 2.5rem;
+            padding: 1rem;
+            border-top: 1px solid #DCE5E2;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #475569;
+        }
